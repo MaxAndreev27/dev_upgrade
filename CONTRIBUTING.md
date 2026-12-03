@@ -13,10 +13,16 @@ Thanks for contributing to Dev Upgrade.
    bash -n dev_upgrade.sh
    ```
 
-5. If available, run ShellCheck:
+5. Run the LazyDocker update tests:
 
    ```bash
-   shellcheck dev_upgrade.sh
+   bash tests/test_lazydocker.sh
+   ```
+
+6. If available, run ShellCheck:
+
+   ```bash
+   shellcheck dev_upgrade.sh tests/test_lazydocker.sh
    ```
 
 ## Pull requests
