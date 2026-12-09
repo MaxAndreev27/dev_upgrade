@@ -155,6 +155,7 @@ fi
 
 if require_command curl; then
 	run_update 'DDEV' bash -o pipefail -c 'curl -fsSL https://ddev.com/install.sh | bash'
+	run_update 'CLIamp' bash -o pipefail -c 'curl -fsSL https://cliamp.stream/install.sh | sh'
 fi
 
 if require_command flyctl; then

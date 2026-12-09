@@ -9,6 +9,7 @@ A Bash script that updates development tools and reports the result of each upda
 | mise | Updates mise itself, then upgrades tools configured in `~/.config/mise/config.toml`. |
 | Bun | If managed by mise, updated through `mise`. Otherwise, updates with `bun upgrade`. |
 | DDEV | Runs the official DDEV install script. |
+| CLIamp | Runs the official CLIamp install script to update CLIamp. |
 | Flyctl | Runs `flyctl version update`. |
 | OpenCode | Runs `opencode upgrade`. |
 | Ollama | Checks the latest GitHub release; installs or updates Ollama only if it is missing or out of date. |
@@ -21,7 +22,7 @@ For non-interactive runs, the script adds `~/.local/bin` and the mise shims dire
 
 ## Requirements
 
-Run the script with Bash. `curl` is needed for DDEV, Ollama, and LazyDocker updates; `sort -V` and `tail` are used for the Ollama and LazyDocker version checks. LazyDocker updates also require `tar`, `sha256sum`, `mktemp`, `chmod`, `install`, and GNU `mv`. `sudo` is needed when Composer is installed. Network access is required for updates that download or contact remote services.
+Run the script with Bash. `curl` is needed for DDEV, CLIamp, Ollama, and LazyDocker updates; `sort -V` and `tail` are used for the Ollama and LazyDocker version checks. LazyDocker updates also require `tar`, `sha256sum`, `mktemp`, `chmod`, `install`, and GNU `mv`. `sudo` is needed when Composer is installed. Network access is required for updates that download or contact remote services.
 
 The script checks for each tool's command before updating it. Missing commands are reported as skipped and counted as failures, so they cause the script to exit with a non-zero status. Install the tools you expect the script to update; mise is needed to update mise-managed tools.
 
