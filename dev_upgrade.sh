@@ -5,9 +5,9 @@ set -uo pipefail
 successful_updates=0
 failed_updates=0
 
-# Пользовательские бинарники и mise-шимы нужны и в неинтерактивных запусках
-# (cron, systemd, CI), где ~/.zshrc и ~/.zprofile не читаются.
-export PATH="$PATH:$HOME/.local/bin:$HOME/.local/share/mise/shims"
+# Пользовательские бинарники, Laravel CLI и mise-шимы нужны и в неинтерактивных
+# запусках (cron, systemd, CI), где ~/.zshrc и ~/.zprofile не читаются.
+export PATH="$PATH:$HOME/.local/bin:$HOME/.laravel/bin:$HOME/.local/share/mise/shims"
 
 run_update() {
 	local name="$1"
@@ -156,6 +156,9 @@ fi
 if require_command curl; then
 	run_update 'DDEV' bash -o pipefail -c 'curl -fsSL https://ddev.com/install.sh | bash'
 	run_update 'CLIamp' bash -o pipefail -c 'curl -fsSL https://cliamp.stream/install.sh | sh'
+	if [[ -x "$HOME/.laravel/bin/laravel" ]]; then
+		run_update 'Laravel CLI' bash -o pipefail -c 'curl -fsSL https://laravel.com/install.sh | sh'
+	fi
 fi
 
 if require_command flyctl; then

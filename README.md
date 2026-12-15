@@ -10,6 +10,7 @@ A Bash script that updates development tools and reports the result of each upda
 | Bun | If managed by mise, updated through `mise`. Otherwise, updates with `bun upgrade`. |
 | DDEV | Runs the official DDEV install script. |
 | CLIamp | Runs the official CLIamp install script to update CLIamp. |
+| Laravel CLI | If installed at `~/.laravel/bin/laravel`, reruns the official installer to update it. |
 | Flyctl | Runs `flyctl version update`. |
 | OpenCode | Runs `opencode upgrade`. |
 | Ollama | Checks the latest GitHub release; installs or updates Ollama only if it is missing or out of date. |
@@ -18,7 +19,7 @@ A Bash script that updates development tools and reports the result of each upda
 | Composer | Runs `sudo composer self-update`. |
 | uv | If managed by mise, updates through mise; otherwise, runs `uv self update`. |
 
-For non-interactive runs, the script adds `~/.local/bin` and the mise shims directory to `PATH`.
+For non-interactive runs, the script adds `~/.local/bin`, `~/.laravel/bin`, and the mise shims directory to `PATH`.
 
 ## Requirements
 
