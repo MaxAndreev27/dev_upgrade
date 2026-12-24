@@ -13,16 +13,13 @@ Thanks for contributing to Dev Upgrade.
    bash -n dev_upgrade.sh
    ```
 
-5. Run the LazyDocker update tests:
-
-   ```bash
-   bash tests/test_lazydocker.sh
-   ```
+5. Test the affected update path using mocks or a controlled environment. Avoid
+   running a live updater unless you intend to change the installed tool.
 
 6. If available, run ShellCheck:
 
    ```bash
-   shellcheck dev_upgrade.sh tests/test_lazydocker.sh
+   shellcheck dev_upgrade.sh
    ```
 
 ## Pull requests
